@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DFK20013 Practical Work 2: Student Registration</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    
+    <style>
+        /* Custom styling for form container and label alignment */
+        .container {
+            margin-top: 30px;
+            max-width: 700px;
+            padding: 30px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2 class="text-center text-primary">BLOOM COLLEGE</h2>
+        <h4 class="text-center mb-4">Student Registration Form</h4>
+        
+        <form id="registrationForm">
+            
+            <div class="form-group row">
+                <label for="studentImage" class="col-sm-4 col-form-label">Student image</label>
+                <div class="col-sm-8">
+                    <input type="file" class="form-control-file" id="studentImage">
+                    <small class="form-text text-muted">(less than 5 Mb)</small>
+                </div>
+            </div>
+
+            <div class="form-group row">
+                <label for="studentName" class="col-sm-4 col-form-label">Student Name</label>
+                <div class="col-sm-8">
+                    <input type="text" class="form-control" id="studentName" placeholder="Enter Full Name" onchange="toUpperCase(this)">
+                </div>
+            </div>
+
+            <div class="form-group row">
+                <label for="fatherName" class="col-sm-4 col-form-label">Father's Name</label>
+                <div class="col-sm-8">
+                    <input type="text" class="form-control" id="fatherName" placeholder="Enter Father's Name" onchange="toUpperCase(this)">
+                </div>
+            </div>
+            
+            <div class="form-group row">
+                <label for="motherName" class="col-sm-4 col-form-label">Mother's Name</label>
+                <div class="col-sm-8">
+                    <input type="text" class="form-control" id="motherName" placeholder="Enter Mother's Name" onchange="toUpperCase(this)">
+                </div>
+            </div>
+
+            <div class="form-group row">
+                <label class="col-sm-4 col-form-label">Gender</label>
+                <div class="col-sm-8 pt-2">
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio" name="gender" id="male" value="male" checked>
+                        <label class="form-check-label" for="male">Male</label>
+                    </div>
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio" name="gender" id="female" value="female">
+                        <label class="form-check-label" for="female">Female</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group row">
+                <label for="dob" class="col-sm-4 col-form-label">Date of Birth</label>
+                <div class="col-sm-8">
+                    <input type="date" class="form-control" id="dob">
+                </div>
+            </div>
+
+            <div class="form-group row">
+                <label for="email" class="col-sm-4 col-form-label">E-mail</label>
+                <div class="col-sm-8">
+                    <input type="email" class="form-control" id="email" placeholder="example@college.edu.my" 
+                           onfocus="highlightField(this)" 
+                           onblur="resetHighlight(this)">
+                </div>
+            </div>
+
+            <div class="form-group row">
+                <label for="level" class="col-sm-4 col-form-label">Level</label>
+                <div class="col-sm-8">
+                    <select class="form-control" id="level">
+                        <option>Phd</option>
+                        <option>Master</option>
+                        <option>Degree</option>
+                        <option>Diploma</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group row">
+                <label for="department" class="col-sm-4 col-form-label">Department</label>
+                <div class="col-sm-8">
+                    <select class="form-control" id="department">
+                        <option>Computer Engineering</option>
+                        <option>Electrical Engineering</option>
+                        <option>Civil Engineering</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group row">
+                <label for="mobile" class="col-sm-4 col-form-label">Tel/Mobile</label>
+                <div class="col-sm-8">
+                    <input type="tel" class="form-control" id="mobile" placeholder="e.g., 012-3456789">
+                </div>
+            </div>
+
+            <h5 class="mt-4 mb-3 text-center">Address Details</h5>
+
+            <div class="form-group row">
+                <label for="state" class="col-sm-4 col-form-label">State</label>
+                <div class="col-sm-8">
+                    <input type="text" class="form-control" id="state" placeholder="State">
+                </div>
+            </div>
+
+            <div class="form-group row">
+                <label for="city" class="col-sm-4 col-form-label">City</label>
+                <div class="col-sm-8">
+                    <input type="text" class="form-control" id="city" placeholder="City">
+                </div>
+            </div>
+
+            <div class="form-group row">
+                <label for="postcode" class="col-sm-4 col-form-label">Postcode</label>
+                <div class="col-sm-8">
+                    <input type="text" class="form-control" id="postcode" placeholder="Postcode">
+                </div>
+            </div>
+
+            <div class="text-center mt-5">
+                <button type="submit" class="btn btn-primary mr-3">Register</button>
+                <button type="reset" class="btn btn-secondary" onclick="alert('Form fields cleared.')">Reset</button> 
+            </div>
+        </form>
+    </div>
+
+    <div class="modal fade" id="successModal" tabindex="-1" aria-labelledby="successModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header bg-success text-white">
+                    <h5 class="modal-title" id="successModalLabel">Success!</h5>
+                    <button type="button" class="close text-white" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body text-center">
+                    <p class="h5">🎉 **Your details have been saved!**</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-success" data-dismiss="modal">OK</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.4/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+    
+    <script>
+        // (b) iii. onChange Function: Convert name fields to uppercase/caps lock
+        function toUpperCase(element) {
+            element.value = element.value.toUpperCase();
+        }
+
+        // (b) ii. onFocus Function: Highlight the email field when clicked
+        function highlightField(element) {
+            element.style.backgroundColor = '#fff3cd'; // Light yellow/warning color
+            element.style.borderColor = '#ffc107';    // Yellow border
+        }
+
+        // (b) i. onBlur Function: Remove the highlight when focus is lost
+        function resetHighlight(element) {
+            element.style.backgroundColor = '';
+            element.style.borderColor = '#ced4da'; // Standard Bootstrap border color
+        }
+
+        // (b) iv. Upon submission: Prevent default submit and show the Bootstrap modal
+        document.getElementById('registrationForm').addEventListener('submit', function(event) {
+            // Stop the form from submitting and refreshing the page
+            event.preventDefault(); 
+            
+            // Show the Bootstrap modal
+            $('#successModal').modal('show');
+        });
+    </script>
+</body>
+</html>
